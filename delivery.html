@@ -6,6 +6,8 @@
   <title>Доставка и оплата | Зерно</title>
   <meta name="description" content="Тарифы доставки кофе по Москве и России, способы оплаты и ответы на частые вопросы.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/main.js" defer></script>
@@ -18,15 +20,21 @@
       <a class="site-header__logo" href="index.html">
         <span class="site-header__logo-mark" aria-hidden="true">●</span> Зерно
       </a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="delivery.html" aria-current="page">Доставка и оплата</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-        </ul>
-      </nav>
-      <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-toggle>
+        <span class="site-header__toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+      <div class="site-header__menu" id="site-menu">
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="delivery.html" aria-current="page">Доставка и оплата</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      </div>
     </div>
   </header>
 
@@ -54,10 +62,10 @@
             </tr>
           </thead>
           <tbody>
-            <tr><th class="spec-table__name" scope="row">Стоимость</th><td class="spec-table__value">Бесплатно</td><td class="spec-table__value">300 ₽, от 2 000 ₽ бесплатно</td><td class="spec-table__value">от 350 ₽</td></tr>
-            <tr><th class="spec-table__name" scope="row">Срок</th><td class="spec-table__value">В день обжарки</td><td class="spec-table__value">1 день</td><td class="spec-table__value">2-7 дней</td></tr>
-            <tr><th class="spec-table__name" scope="row">Оплата при получении</th><td class="spec-table__value">Да</td><td class="spec-table__value">Да</td><td class="spec-table__value">Нет</td></tr>
-            <tr><th class="spec-table__name" scope="row">Отслеживание</th><td class="spec-table__value">нет</td><td class="spec-table__value">SMS от курьера</td><td class="spec-table__value">Трек-номер</td></tr>
+            <tr><th class="spec-table__name" scope="row">Стоимость</th><td class="spec-table__value" data-label="Самовывоз">Бесплатно</td><td class="spec-table__value" data-label="Курьер по Москве">300 ₽, от 2 000 ₽ бесплатно</td><td class="spec-table__value" data-label="СДЭК по России">от 350 ₽</td></tr>
+            <tr><th class="spec-table__name" scope="row">Срок</th><td class="spec-table__value" data-label="Самовывоз">В день обжарки</td><td class="spec-table__value" data-label="Курьер по Москве">1 день</td><td class="spec-table__value" data-label="СДЭК по России">2-7 дней</td></tr>
+            <tr><th class="spec-table__name" scope="row">Оплата при получении</th><td class="spec-table__value" data-label="Самовывоз">Да</td><td class="spec-table__value" data-label="Курьер по Москве">Да</td><td class="spec-table__value" data-label="СДЭК по России">Нет</td></tr>
+            <tr><th class="spec-table__name" scope="row">Отслеживание</th><td class="spec-table__value" data-label="Самовывоз">нет</td><td class="spec-table__value" data-label="Курьер по Москве">SMS от курьера</td><td class="spec-table__value" data-label="СДЭК по России">Трек-номер</td></tr>
           </tbody>
         </table>
       </div>

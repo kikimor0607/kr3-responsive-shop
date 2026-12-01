@@ -6,6 +6,8 @@
   <title>Контакты | Зерно</title>
   <meta name="description" content="Адрес обжарочной «Зерно», телефон, e-mail, часы работы и форма обратной связи.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/main.js" defer></script>
@@ -18,15 +20,21 @@
       <a class="site-header__logo" href="index.html">
         <span class="site-header__logo-mark" aria-hidden="true">●</span> Зерно
       </a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="delivery.html">Доставка и оплата</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a></li>
-        </ul>
-      </nav>
-      <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-toggle>
+        <span class="site-header__toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+      <div class="site-header__menu" id="site-menu">
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="delivery.html">Доставка и оплата</a></li>
+            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      </div>
     </div>
   </header>
 
@@ -64,7 +72,10 @@
       </section>
 
       <section class="contacts__route">
-        <img class="contacts__photo" src="images/contacts.jpg" alt="Жареные зёрна кофе" width="960" height="720" loading="lazy">
+        <picture>
+          <source type="image/webp" srcset="images/contacts.webp">
+          <img class="contacts__photo" src="images/contacts.jpg" alt="Жареные зёрна кофе" width="960" height="720" loading="lazy">
+        </picture>
         <h2 class="section-title">Как добраться</h2>
         <p>Москва, Коммунарка, ул. Василия Ощепкова, 4.</p>
         <p><strong>На метро:</strong> станция «Новомосковская», около 750 м, это 10 минут пешком.</p>
@@ -107,7 +118,7 @@
           </select>
         </div>
 
-        <div class="order-form__field">
+        <div class="order-form__field order-form__field--wide">
           <label class="order-form__label" for="feedback-comment">Комментарий</label>
           <textarea class="order-form__input order-form__input--textarea" id="feedback-comment" name="comment" rows="4"
             maxlength="500" placeholder="Например: позвоните перед доставкой"></textarea>
