@@ -6,6 +6,8 @@
   <title>Зерно | кофе свежей обжарки</title>
   <meta name="description" content="Интернет-магазин кофе свежей обжарки «Зерно»: specialty-зерно, эспрессо-смеси и доставка по России.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/main.js" defer></script>
@@ -18,15 +20,21 @@
       <a class="site-header__logo" href="index.html">
         <span class="site-header__logo-mark" aria-hidden="true">●</span> Зерно
       </a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="delivery.html">Доставка и оплата</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-        </ul>
-      </nav>
-      <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-toggle>
+        <span class="site-header__toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+      <div class="site-header__menu" id="site-menu">
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="delivery.html">Доставка и оплата</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      </div>
     </div>
   </header>
 
@@ -43,7 +51,12 @@
           <a class="button button--secondary button--large" href="order.html">Оформить заявку</a>
         </div>
       </div>
-      <img class="hero__image" src="images/hero.jpg" alt="Чашка кофе на блюдце с жареными зёрнами" width="480" height="360">
+      <picture class="hero__picture">
+        <source media="(min-width: 768px)" type="image/webp" srcset="images/hero-960.webp">
+        <source media="(min-width: 768px)" srcset="images/hero-960.jpg">
+        <source type="image/webp" srcset="images/hero-640.webp">
+        <img class="hero__image" src="images/hero-640.jpg" alt="Чашка кофе на блюдце с жареными зёрнами" width="640" height="360">
+      </picture>
     </section>
 
     <nav class="page-anchors" aria-label="Разделы главной страницы">
@@ -85,7 +98,13 @@
           <div class="product-grid">
             <article class="product-card product-card--hit">
               <span class="product-card__badge">Хит</span>
-              <img class="product-card__image" src="images/products/ethiopia.jpg" alt="Эфиопия Иргачеффе" width="400" height="300" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="images/products/ethiopia-400.webp 400w, images/products/ethiopia-800.webp 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+                <img class="product-card__image" src="images/products/ethiopia-800.jpg"
+                  srcset="images/products/ethiopia-400.jpg 400w, images/products/ethiopia-800.jpg 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Эфиопия Иргачеффе" width="800" height="600" loading="lazy">
+              </picture>
               <div class="product-card__body">
                 <p class="product-card__category">Моносорт · Под фильтр</p>
                 <h3 class="product-card__title">Эфиопия Иргачеффе</h3>
@@ -100,7 +119,13 @@
 
             <article class="product-card product-card--hit">
               <span class="product-card__badge">Хит</span>
-              <img class="product-card__image" src="images/products/utro.jpg" alt="Эспрессо-смесь «Утро»" width="400" height="300" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="images/products/utro-400.webp 400w, images/products/utro-800.webp 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+                <img class="product-card__image" src="images/products/utro-800.jpg"
+                  srcset="images/products/utro-400.jpg 400w, images/products/utro-800.jpg 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Эспрессо-смесь «Утро»" width="800" height="600" loading="lazy">
+              </picture>
               <div class="product-card__body">
                 <p class="product-card__category">Смесь · Под эспрессо</p>
                 <h3 class="product-card__title">Эспрессо-смесь «Утро»</h3>
@@ -115,7 +140,13 @@
 
             <article class="product-card product-card--discount">
               <span class="product-card__badge">−16%</span>
-              <img class="product-card__image" src="images/products/brazil.jpg" alt="Бразилия Сантос" width="400" height="300" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="images/products/brazil-400.webp 400w, images/products/brazil-800.webp 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+                <img class="product-card__image" src="images/products/brazil-800.jpg"
+                  srcset="images/products/brazil-400.jpg 400w, images/products/brazil-800.jpg 800w"
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Бразилия Сантос" width="800" height="600" loading="lazy">
+              </picture>
               <div class="product-card__body">
                 <p class="product-card__category">Смесь · Под эспрессо</p>
                 <h3 class="product-card__title">Бразилия Сантос</h3>

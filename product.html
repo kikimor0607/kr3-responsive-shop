@@ -6,6 +6,8 @@
   <title>Эфиопия Иргачеффе | Зерно</title>
   <meta name="description" content="Эфиопия Иргачеффе: цветочный specialty-кофе свежей обжарки. Описание, характеристики, цена и заявка.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/main.js" defer></script>
@@ -18,15 +20,21 @@
       <a class="site-header__logo" href="index.html">
         <span class="site-header__logo-mark" aria-hidden="true">●</span> Зерно
       </a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="delivery.html">Доставка и оплата</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-        </ul>
-      </nav>
-      <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-toggle>
+        <span class="site-header__toggle-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+      <div class="site-header__menu" id="site-menu">
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="delivery.html">Доставка и оплата</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <a class="button site-header__cta" href="order.html">Оформить заявку</a>
+      </div>
     </div>
   </header>
 
@@ -43,7 +51,13 @@
     <article class="product-detail">
       <div class="product-detail__gallery">
         <span class="product-detail__badge">Хит продаж</span>
-        <img class="product-detail__image" src="images/products/ethiopia.jpg" alt="Жареные зёрна кофе Эфиопия Иргачеффе" width="400" height="300">
+        <picture>
+          <source type="image/webp" srcset="images/products/ethiopia-400.webp 400w, images/products/ethiopia-800.webp 800w"
+            sizes="(min-width: 768px) 50vw, 100vw">
+          <img class="product-detail__image" src="images/products/ethiopia-800.jpg"
+            srcset="images/products/ethiopia-400.jpg 400w, images/products/ethiopia-800.jpg 800w"
+            sizes="(min-width: 768px) 50vw, 100vw" alt="Жареные зёрна кофе Эфиопия Иргачеффе" width="800" height="600">
+        </picture>
       </div>
 
       <div class="product-detail__info">
@@ -82,25 +96,27 @@
     <div class="product-info">
       <section class="product-info__specs" id="specs">
         <h2 class="section-title">Характеристики</h2>
-        <table class="spec-table">
-          <caption class="spec-table__caption">Характеристики кофе «Эфиопия Иргачеффе»</caption>
-          <thead>
-            <tr>
-              <th class="spec-table__head" scope="col">Параметр</th>
-              <th class="spec-table__head" scope="col">Значение</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th class="spec-table__name" scope="row">Страна</th><td class="spec-table__value">Эфиопия</td></tr>
-            <tr><th class="spec-table__name" scope="row">Регион</th><td class="spec-table__value">Иргачеффе, Гедео</td></tr>
-            <tr><th class="spec-table__name" scope="row">Разновидность</th><td class="spec-table__value">Эфиопские местные сорта (heirloom)</td></tr>
-            <tr><th class="spec-table__name" scope="row">Высота произрастания</th><td class="spec-table__value">1 900-2 200 м</td></tr>
-            <tr><th class="spec-table__name" scope="row">Обработка</th><td class="spec-table__value">Мытая</td></tr>
-            <tr><th class="spec-table__name" scope="row">Степень обжарки</th><td class="spec-table__value">Светлая (под фильтр)</td></tr>
-            <tr><th class="spec-table__name" scope="row">Оценка SCA</th><td class="spec-table__value">86,5</td></tr>
-            <tr><th class="spec-table__name" scope="row">Вес</th><td class="spec-table__value">250 г / 500 г / 1 кг</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrapper">
+          <table class="spec-table">
+            <caption class="spec-table__caption">Характеристики кофе «Эфиопия Иргачеффе»</caption>
+            <thead>
+              <tr>
+                <th class="spec-table__head" scope="col">Параметр</th>
+                <th class="spec-table__head" scope="col">Значение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th class="spec-table__name" scope="row">Страна</th><td class="spec-table__value">Эфиопия</td></tr>
+              <tr><th class="spec-table__name" scope="row">Регион</th><td class="spec-table__value">Иргачеффе, Гедео</td></tr>
+              <tr><th class="spec-table__name" scope="row">Разновидность</th><td class="spec-table__value">Эфиопские местные сорта (heirloom)</td></tr>
+              <tr><th class="spec-table__name" scope="row">Высота произрастания</th><td class="spec-table__value">1 900-2 200 м</td></tr>
+              <tr><th class="spec-table__name" scope="row">Обработка</th><td class="spec-table__value">Мытая</td></tr>
+              <tr><th class="spec-table__name" scope="row">Степень обжарки</th><td class="spec-table__value">Светлая (под фильтр)</td></tr>
+              <tr><th class="spec-table__name" scope="row">Оценка SCA</th><td class="spec-table__value">86,5</td></tr>
+              <tr><th class="spec-table__name" scope="row">Вес</th><td class="spec-table__value">250 г / 500 г / 1 кг</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <aside class="brew-tips">
@@ -119,7 +135,13 @@
       <div class="product-grid">
         <article class="product-card product-card--new">
           <span class="product-card__badge">Новинка</span>
-          <img class="product-card__image" src="images/products/kenya.jpg" alt="Кения АА" width="400" height="300" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="images/products/kenya-400.webp 400w, images/products/kenya-800.webp 800w"
+              sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+            <img class="product-card__image" src="images/products/kenya-800.jpg"
+              srcset="images/products/kenya-400.jpg 400w, images/products/kenya-800.jpg 800w"
+              sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Кения АА" width="800" height="600" loading="lazy">
+          </picture>
           <div class="product-card__body">
             <p class="product-card__category">Моносорт · Под фильтр</p>
             <h3 class="product-card__title">Кения АА</h3>
@@ -133,7 +155,13 @@
         </article>
 
         <article class="product-card">
-          <img class="product-card__image" src="images/products/colombia.jpg" alt="Колумбия Супремо" width="400" height="300" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="images/products/colombia-400.webp 400w, images/products/colombia-800.webp 800w"
+              sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+            <img class="product-card__image" src="images/products/colombia-800.jpg"
+              srcset="images/products/colombia-400.jpg 400w, images/products/colombia-800.jpg 800w"
+              sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Колумбия Супремо" width="800" height="600" loading="lazy">
+          </picture>
           <div class="product-card__body">
             <p class="product-card__category">Моносорт · Универсальная</p>
             <h3 class="product-card__title">Колумбия Супремо</h3>
@@ -147,7 +175,13 @@
         </article>
 
         <article class="product-card">
-          <img class="product-card__image" src="images/products/v60.jpg" alt="Воронка V60" width="400" height="300" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="images/products/v60-400.webp 400w, images/products/v60-800.webp 800w"
+              sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw">
+            <img class="product-card__image" src="images/products/v60-800.jpg"
+              srcset="images/products/v60-400.jpg 400w, images/products/v60-800.jpg 800w"
+              sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw" alt="Воронка V60" width="800" height="600" loading="lazy">
+          </picture>
           <div class="product-card__body">
             <p class="product-card__category">Аксессуар · Керамика, размер 02</p>
             <h3 class="product-card__title">Воронка V60</h3>

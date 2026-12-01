@@ -1,5 +1,5 @@
-// Минимальная логика для КР №1: открытие/закрытие модального окна <dialog>
-// и базовая обработка отправки форм. Вся вёрстка и оформление — на HTML/CSS.
+// Минимальная логика: модальное окно <dialog>, обработка форм
+// и кнопки, которые раскрывают меню и фильтры на телефоне.
 
 const orderDialog = document.getElementById('order-dialog');
 
@@ -38,7 +38,7 @@ document.querySelectorAll('.order-form').forEach((form) => {
   const successMessage = form.querySelector('.order-form__success');
 
   form.addEventListener('submit', (event) => {
-    // Backend пока не подключён — отменяем стандартную отправку.
+    // Backend пока не подключён, поэтому отменяем стандартную отправку.
     event.preventDefault();
 
     const fields = Array.from(form.elements).filter((element) => element.willValidate);
@@ -63,6 +63,35 @@ document.querySelectorAll('.order-form').forEach((form) => {
     event.target.removeAttribute('aria-invalid');
     if (successMessage) {
       successMessage.hidden = true;
+    }
+  });
+});
+
+// ---------- Меню и фильтры на телефоне ----------
+// Кнопка с data-toggle раскрывает блок, id которого указан в aria-controls.
+const toggles = document.querySelectorAll('[data-toggle]');
+
+function setOpen(button, isOpen) {
+  const target = document.getElementById(button.getAttribute('aria-controls'));
+  button.setAttribute('aria-expanded', String(isOpen));
+  target.classList.toggle('is-open', isOpen);
+}
+
+toggles.forEach((button) => {
+  button.addEventListener('click', () => {
+    setOpen(button, button.getAttribute('aria-expanded') !== 'true');
+  });
+});
+
+// Esc закрывает открытое меню и возвращает фокус на кнопку.
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') {
+    return;
+  }
+  toggles.forEach((button) => {
+    if (button.getAttribute('aria-expanded') === 'true') {
+      setOpen(button, false);
+      button.focus();
     }
   });
 });
