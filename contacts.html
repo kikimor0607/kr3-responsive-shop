@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Контакты — Зерно</title>
+  <title>Контакты | Зерно</title>
   <meta name="description" content="Адрес обжарочной «Зерно», телефон, e-mail, часы работы и форма обратной связи.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -40,19 +42,19 @@
 
     <div class="contacts">
       <section class="contacts__info" id="address">
-        <h2 class="section-title">Обжарочная и шоурум</h2>
+        <h2 class="section-title">Шоурум</h2>
         <ul class="contacts__list">
           <li class="contact-item">
             <h3 class="contact-item__title">Адрес</h3>
-            <p class="contact-item__text">Москва, ул. Обжарочная, 7 (м. Таганская)</p>
+            <p class="contact-item__text">Москва, Коммунарка, ул. Василия Ощепкова, 4 (м. Новомосковская)</p>
           </li>
           <li class="contact-item">
-            <h3 class="contact-item__title">Телефон</h3>
-            <p class="contact-item__text"><a href="tel:+74950000000">+7 (495) 000-00-00</a></p>
+            <h3 class="contact-item__title">Телефон и Telegram</h3>
+            <p class="contact-item__text"><a href="tel:+79647712726">+7 (964) 771-27-26</a><br><a href="https://t.me/k1kim0rr">@k1kim0rr</a></p>
           </li>
           <li class="contact-item">
             <h3 class="contact-item__title">E-mail</h3>
-            <p class="contact-item__text"><a href="mailto:hello@zerno.example">hello@zerno.example</a></p>
+            <p class="contact-item__text contact-item__text--break"><a href="mailto:bachinskijdaniel@gmail.com">bachinskijdaniel@gmail.com</a></p>
           </li>
           <li class="contact-item">
             <h3 class="contact-item__title">Часы работы</h3>
@@ -61,10 +63,13 @@
         </ul>
       </section>
 
-      <div class="contacts__map" role="img" aria-label="Схема проезда: шоурум находится в 5 минутах от метро Таганская">
-        <span class="contacts__pin" aria-hidden="true">●</span>
-        <p class="contacts__map-text">ул. Обжарочная, 7</p>
-      </div>
+      <section class="contacts__route">
+        <img class="contacts__photo" src="images/contacts.jpg" alt="Жареные зёрна кофе" width="960" height="720" loading="lazy">
+        <h2 class="section-title">Как добраться</h2>
+        <p>Москва, Коммунарка, ул. Василия Ощепкова, 4.</p>
+        <p><strong>На метро:</strong> станция «Новомосковская», около 750 м, это 10 минут пешком.</p>
+        <p>Перед визитом лучше позвонить: проверим, есть ли нужный сорт в шоуруме.</p>
+      </section>
     </div>
 
     <section class="contacts__feedback" id="feedback">
@@ -118,7 +123,7 @@
         </div>
 
         <p class="order-form__success" role="status" hidden>
-          Спасибо! Заявка отправлена — мы свяжемся с вами в течение рабочего дня.
+          Спасибо! Заявка отправлена, мы свяжемся с вами в течение рабочего дня.
         </p>
       </form>
     </section>
@@ -128,7 +133,7 @@
     <div class="container site-footer__inner">
       <section class="site-footer__column">
         <h2 class="site-footer__title">Зерно</h2>
-        <p class="site-footer__text">Обжариваем specialty-кофе небольшими партиями с 2019 года.</p>
+        <p class="site-footer__text">Обжарочная кофе в Москве. Работаем с 2019 года.</p>
       </section>
       <nav class="site-footer__column" aria-label="Каталог">
         <h2 class="site-footer__title">Каталог</h2>
@@ -150,14 +155,15 @@
       <section class="site-footer__column">
         <h2 class="site-footer__title">Контакты</h2>
         <address class="site-footer__address">
-          Москва, ул. Обжарочная, 7<br>
-          <a class="site-footer__link" href="tel:+74950000000">+7 (495) 000-00-00</a><br>
-          <a class="site-footer__link" href="mailto:hello@zerno.example">hello@zerno.example</a>
+          Москва, Коммунарка, ул. Василия Ощепкова, 4<br>
+          <a class="site-footer__link" href="tel:+79647712726">+7 (964) 771-27-26</a><br>
+          <a class="site-footer__link" href="mailto:bachinskijdaniel@gmail.com">bachinskijdaniel@gmail.com</a><br>
+          <a class="site-footer__link" href="https://t.me/k1kim0rr">Telegram: @k1kim0rr</a>
         </address>
       </section>
     </div>
     <div class="container site-footer__bottom">
-      <p>&copy; 2026 Зерно. Учебный проект по дисциплине «Фронтенд и бэкенд разработка».</p>
+      <p>&copy; 2026 Зерно. Бачинский Даниэль</p>
       <a class="site-footer__link" href="#top">Наверх ↑</a>
     </div>
   </footer>
