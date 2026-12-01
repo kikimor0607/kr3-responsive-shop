@@ -297,15 +297,6 @@ button:disabled,
   border-radius: var(--radius-lg);
 }
 
-.hero__eyebrow {
-  margin-bottom: var(--space-sm);
-  color: var(--color-primary);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .hero__title {
   margin-bottom: var(--space-md);
   font-size: 44px;
