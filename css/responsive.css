@@ -639,10 +639,6 @@ address {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .advantages__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   /* каталог: фильтры слева, всегда видны и прилипают при прокрутке */
   .catalog {
     grid-template-columns: 260px minmax(0, 1fr);
@@ -703,5 +699,9 @@ address {
 
   .catalog .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .advantages__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
